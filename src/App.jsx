@@ -1,7 +1,7 @@
-import Login from "./components/Login";
+import Home from "./pages/home";
 
 function App() {
-  return <Login />;
+  return <Home />;
 }
 
 export default App;
