@@ -1,4 +1,8 @@
 import React from "react";
+import { Link, useNavigate } from "react-router-dom";
+
+import HeroSection from "../components/HeroSection";
+import Categories from "../components/Categories";
 
 const jobs = [
   {
@@ -19,9 +23,19 @@ const jobs = [
 ];
 
 function Home() {
+
+  const navigate = useNavigate();
+
   return (
-    <div style={{ fontFamily: "Arial, sans-serif", background: "#f8f9fc" }}>
+    <div
+      style={{
+        fontFamily: "Arial, sans-serif",
+        background: "#f8f9fc",
+      }}
+    >
+
       {/* Navbar */}
+
       <nav
         style={{
           display: "flex",
@@ -34,22 +48,65 @@ function Home() {
       >
         <h2>HireNest</h2>
 
-        <div style={{ display: "flex", gap: "25px" }}>
-          <a href="#" style={{ color: "white", textDecoration: "none" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: "25px",
+          }}
+        >
+          <Link
+            to="/"
+            style={{
+              color: "white",
+              textDecoration: "none",
+            }}
+          >
             Home
-          </a>
-          <a href="#" style={{ color: "white", textDecoration: "none" }}>
+          </Link>
+
+          <Link
+            to="/categories"
+            style={{
+              color: "white",
+              textDecoration: "none",
+            }}
+          >
+            Categories
+          </Link>
+
+          <a
+            href="#"
+            style={{
+              color: "white",
+              textDecoration: "none",
+            }}
+          >
             Jobs
           </a>
-          <a href="#" style={{ color: "white", textDecoration: "none" }}>
+
+          <a
+            href="#"
+            style={{
+              color: "white",
+              textDecoration: "none",
+            }}
+          >
             Companies
           </a>
-          <a href="#" style={{ color: "white", textDecoration: "none" }}>
+
+          <a
+            href="#"
+            style={{
+              color: "white",
+              textDecoration: "none",
+            }}
+          >
             Contact
           </a>
         </div>
 
         <button
+          onClick={() => navigate("/login")}
           style={{
             background: "white",
             color: "#6C2BD9",
@@ -64,100 +121,27 @@ function Home() {
         </button>
       </nav>
 
-      {/* Hero Section */}
-      <section
-        style={{
-          background: "linear-gradient(135deg,#6C2BD9,#8B5CF6)",
-          color: "white",
-          textAlign: "center",
-          padding: "80px 20px",
-        }}
-      >
-        <h1 style={{ fontSize: "50px", marginBottom: "20px" }}>
-          Find Your Dream Job
-        </h1>
+      {/* Hero */}
 
-        <p style={{ fontSize: "20px", marginBottom: "30px" }}>
-          Discover thousands of jobs from top companies.
-        </p>
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: "10px",
-            flexWrap: "wrap",
-          }}
-        >
-          <input
-            type="text"
-            placeholder="Search Jobs..."
-            style={{
-              padding: "15px",
-              width: "350px",
-              borderRadius: "10px",
-              border: "none",
-            }}
-          />
-
-          <button
-            style={{
-              background: "#fff",
-              color: "#6C2BD9",
-              padding: "15px 25px",
-              borderRadius: "10px",
-              border: "none",
-              cursor: "pointer",
-              fontWeight: "bold",
-            }}
-          >
-            Search
-          </button>
-        </div>
-      </section>
+      <HeroSection />
 
       {/* Categories */}
-      <section style={{ padding: "60px" }}>
-        <h2 style={{ textAlign: "center", marginBottom: "40px" }}>
-          Popular Categories
-        </h2>
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: "25px",
-            flexWrap: "wrap",
-          }}
-        >
-          {[
-            "Software",
-            "Data Science",
-            "UI/UX",
-            "Marketing",
-            "Finance",
-            "HR",
-          ].map((item) => (
-            <div
-              key={item}
-              style={{
-                background: "white",
-                width: "170px",
-                padding: "25px",
-                textAlign: "center",
-                borderRadius: "15px",
-                boxShadow: "0 5px 15px rgba(0,0,0,.1)",
-              }}
-            >
-              <h3>{item}</h3>
-            </div>
-          ))}
-        </div>
-      </section>
+      <Categories />
 
       {/* Featured Jobs */}
-      <section style={{ padding: "60px" }}>
-        <h2 style={{ textAlign: "center", marginBottom: "40px" }}>
+
+      <section
+        style={{
+          padding: "60px",
+        }}
+      >
+        <h2
+          style={{
+            textAlign: "center",
+            marginBottom: "40px",
+          }}
+        >
           Featured Jobs
         </h2>
 
@@ -210,6 +194,7 @@ function Home() {
       </section>
 
       {/* Why Choose */}
+
       <section
         style={{
           background: "#6C2BD9",
@@ -247,6 +232,7 @@ function Home() {
       </section>
 
       {/* Footer */}
+
       <footer
         style={{
           background: "#222",
@@ -257,6 +243,7 @@ function Home() {
       >
         © 2026 HireNest. All Rights Reserved.
       </footer>
+
     </div>
   );
 }
