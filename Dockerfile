@@ -1,19 +1,21 @@
-FROM node:22
+# Stage 1 - Build the React app
+FROM node:22 AS builder
 
-# Create app directory
 WORKDIR /app
 
-# Copy package files
 COPY package*.json ./
 
-# Install dependencies
 RUN npm install
 
-# Copy project files
 COPY . .
 
-# Expose Vite port
-EXPOSE 5173
+RUN npm run build
 
-# Run Vite
-CMD ["npm", "run", "dev", "--", "--host"]
+# Stage 2 - Serve with Nginx
+FROM nginx:alpine
+
+COPY --from=builder /app/dist /usr/share/nginx/html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
