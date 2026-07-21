@@ -1,0 +1,33 @@
+.search-bar {
+    display: flex;
+    gap: 15px;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.search-bar input,
+.search-bar select{
+    flex:1;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+}
+
+.search-bar button{
+    background:#2563EB;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.search-bar button:hover{
+    background:#1D4ED8;
+}
